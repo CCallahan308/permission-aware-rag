@@ -1,0 +1,27 @@
+{
+  "name": "no_access_filter",
+  "label": "No access filter (unsafe baseline)",
+  "metrics": {
+    "n_test": 96,
+    "n_test_answerable": 78,
+    "n_test_unanswerable": 18,
+    "recall_at_5": 60.3,
+    "mrr_at_5": 0.342,
+    "queries_with_unauthorized_chunk_pct": 100.0,
+    "queries_with_near_duplicate_or_hidden_answer_pct": 69.8,
+    "threshold": 0.26,
+    "abstain_recall_pct": 55.6,
+    "abstain_precision_pct": 16.4,
+    "answerable_abstained_pct": 65.4,
+    "answerable_top1_correct_pct": 10.3,
+    "retrieval_latency_p50_ms": 8.08,
+    "retrieval_latency_p95_ms": 8.31
+  },
+  "environment": {
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpus": 4,
+    "embedding": "hashing",
+    "generation": "deterministic"
+  }
+}

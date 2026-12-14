@@ -1,0 +1,39 @@
+{
+  "name": "postgres_rls",
+  "label": "PostgreSQL RLS app, hashing vectors",
+  "metrics": {
+    "n_test": 96,
+    "n_test_answerable": 78,
+    "n_test_unanswerable": 18,
+    "recall_at_5": 75.6,
+    "mrr_at_5": 0.666,
+    "queries_with_unauthorized_chunk_pct": 0.0,
+    "queries_with_near_duplicate_or_hidden_answer_pct": 0.0,
+    "threshold": 0.19,
+    "abstain_recall_pct": 94.4,
+    "abstain_precision_pct": 39.5,
+    "answerable_abstained_pct": 33.3,
+    "answerable_top1_correct_pct": 47.4,
+    "retrieval_latency_p50_ms": 11.5,
+    "retrieval_latency_p95_ms": 15.52,
+    "e2e_answer_cites_correct_source_pct": 47.4,
+    "e2e_abstain_recall_pct": 94.4,
+    "e2e_abstain_precision_pct": 39.5,
+    "e2e_citation_check_pass_pct": 100.0,
+    "e2e_cited_unauthorized_chunks": 0,
+    "e2e_latency_p50_ms": 8.17,
+    "e2e_latency_p95_ms": 11.6
+  },
+  "environment": {
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpus": 4,
+    "embedding": "hashing",
+    "generation": "deterministic"
+  },
+  "seeded": {
+    "documents_ingested": 303,
+    "chunks_ingested": 606
+  },
+  "rls_top5_scores_match_python_filter": "160/160"
+}

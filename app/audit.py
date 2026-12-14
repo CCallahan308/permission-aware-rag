@@ -61,7 +61,7 @@ def record_audit_event(
         {"timeout": AUDIT_LOCK_TIMEOUT},
     )
     tenant = db.execute(
-        text("SELECT id FROM hospital_tenants WHERE id = :tenant_id FOR NO KEY UPDATE"),
+        text("SELECT id FROM tenants WHERE id = :tenant_id FOR NO KEY UPDATE"),
         {"tenant_id": str(ctx.tenant_id)},
     ).fetchone()
     if tenant is None:

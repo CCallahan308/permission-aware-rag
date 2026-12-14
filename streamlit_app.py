@@ -100,7 +100,7 @@ def render_retrieval() -> None:
     controls, output = st.columns([1, 1.7], gap="large")
     with controls:
         st.selectbox(
-            "Hospital identity (simulated)", list(PROFILES),
+            "Company identity (simulated)", list(PROFILES),
             format_func=lambda key: PROFILES[key].label,
             key="demo_profile", on_change=clear_result,
         )
@@ -203,26 +203,41 @@ def render_architecture() -> None:
     render_diagram("schema.svg", "Database tables and declared foreign keys; scroll horizontally to inspect on a phone")
     st.caption("Key-column schema view for the database-backed service.")
     st.markdown("### Recorded service verification")
-    st.write("The recorded service run passed 106 tests on PostgreSQL 18.4 and pgvector 0.8.7, including ten adversarial vectors and twenty simultaneous audited requests.")
-    st.caption("PostgreSQL 16 compatibility and latency targets remain unverified. Citation checks establish reference structure and authorized membership, not clinical accuracy.")
+    st.write("The service suite passed on PostgreSQL 18.4 with pgvector 0.8.7, and again on PostgreSQL 16.15 with pgvector 0.6.0, including ten adversarial vectors and twenty simultaneous audited requests.")
+    st.caption("Latency targets remain unverified. Citation checks establish reference structure and authorized membership, not factual accuracy.")
     downloads = st.columns(2)
     downloads[0].download_button("Download schema reference", (ROOT / "docs" / "schema.md").read_text(encoding="utf-8"), "schema.md", "text/markdown", key="download_schema")
     downloads[1].download_button("Download verification record", (ROOT / "docs" / "verification.md").read_text(encoding="utf-8"), "verification.md", "text/markdown", key="download_verification")
 
 
+def render_evaluation() -> None:
+    st.markdown("## Evaluation")
+    st.write("160 labelled questions asked by 15 simulated identities across three fictional companies. "
+             "Thirty ask for records the identity may not read; the right answer there is to abstain.")
+    summary = ROOT / "results" / "eval_summary.md"
+    if not summary.exists():
+        st.info("Run `python -m evals.run_eval` to produce results/eval_summary.md.")
+        return
+    body = summary.read_text(encoding="utf-8").split("\n", 2)[-1]
+    st.markdown(body)
+    st.caption("Run on the full PostgreSQL service, not on this demo. Rows marked not yet run need bge-small weights, a Kev server or Ollama.")
+
+
 def main() -> None:
     st.set_page_config(page_title="Permission-aware RAG | CGC Labs", page_icon=str(ASSETS / "cgc-labs-logo.png"), layout="wide")
     st.session_state.setdefault("demo_audit_events", ())
-    st.session_state.setdefault("demo_profile", "northstar_physician")
+    st.session_state.setdefault("demo_profile", "kestrel_manager")
     st.session_state.setdefault("demo_scenario", "standard")
     st.session_state.setdefault("demo_query", SCENARIOS[st.session_state["demo_scenario"]].query)
     inject_brand_styles()
     render_header()
-    retrieval, audit, architecture = st.tabs(["Retrieval", "Audit trail", "Architecture & schema"])
+    retrieval, audit, evaluation, architecture = st.tabs(["Retrieval", "Audit trail", "Evaluation", "Architecture & schema"])
     with retrieval:
         render_retrieval()
     with audit:
         render_audit()
+    with evaluation:
+        render_evaluation()
     with architecture:
         render_architecture()
     render_footer()

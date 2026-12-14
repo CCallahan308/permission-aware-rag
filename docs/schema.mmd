@@ -1,23 +1,23 @@
 erDiagram
     direction LR
 
-    hospital_tenants ||..o{ hospital_users : tenant_id
-    hospital_tenants ||..o{ documents : tenant_id
-    hospital_tenants ||..o{ document_chunks : tenant_id
+    tenants ||..o{ users : tenant_id
+    tenants ||..o{ documents : tenant_id
+    tenants ||..o{ document_chunks : tenant_id
     documents ||..o{ document_chunks : document_id
 
-    hospital_tenants {
+    tenants {
         uuid id PK
         varchar name "100 characters"
         varchar subdomain UK "50 characters"
         timestamptz created_at
     }
 
-    hospital_users {
+    users {
         uuid id PK
         uuid tenant_id FK
         varchar email UK "255 characters"
-        varchar role "physician, nurse, billing_specialist, auditor"
+        varchar role "employee, manager, hr, finance, executive, auditor"
         int clearance_level "1 through 4"
         timestamptz created_at
     }
@@ -26,7 +26,7 @@ erDiagram
         uuid id PK
         uuid tenant_id FK
         varchar title "255 characters"
-        varchar document_type "four permitted types"
+        varchar document_type "nine permitted types"
         int classification_level "1 through 4"
         varchar[] allowed_roles
         timestamptz created_at

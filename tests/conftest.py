@@ -15,10 +15,10 @@ os.environ.setdefault("JWT_SECRET", "pytest-only-signing-key-" + "x" * 48)
 from app import main
 from app.database import get_db
 from app.ingestion import (
-    METROPOLITAN_TENANT_ID,
-    ST_JUDE_TENANT_ID,
-    USERS_METROPOLITAN,
-    USERS_ST_JUDE,
+    KESTREL_TENANT_ID,
+    JUNIPER_TENANT_ID,
+    USERS_KESTREL,
+    USERS_JUNIPER,
     ingest_document_with_chunks,
     seed_tenants_and_users,
 )
@@ -71,7 +71,7 @@ def isolated_database():
             conn.execute(text(f'GRANT USAGE ON SCHEMA "{schema}" TO "{role}"'))
             conn.execute(text(f'GRANT SELECT ON ALL TABLES IN SCHEMA "{schema}" TO "{role}"'))
             conn.execute(text(f'GRANT INSERT ON "{schema}".retrieval_audit_log TO "{role}"'))
-            conn.execute(text(f'GRANT UPDATE ON "{schema}".hospital_tenants TO "{role}"'))
+            conn.execute(text(f'GRANT UPDATE ON "{schema}".tenants TO "{role}"'))
             conn.execute(text(f'GRANT USAGE ON ALL SEQUENCES IN SCHEMA "{schema}" TO "{role}"'))
 
         @event.listens_for(owner_engine, "checkout")
@@ -114,17 +114,17 @@ def isolated_database():
 def seeded_database(isolated_database):
     owner_sessions, runtime_sessions = isolated_database
     with owner_sessions() as session:
-        session.execute(text("TRUNCATE document_chunks, documents, retrieval_audit_log, hospital_users, hospital_tenants RESTART IDENTITY CASCADE"))
+        session.execute(text("TRUNCATE document_chunks, documents, retrieval_audit_log, users, tenants RESTART IDENTITY CASCADE"))
         session.commit()
         seed_tenants_and_users(session)
         definitions = [
-            ("guideline", METROPOLITAN_TENANT_ID, "clinical_guideline", 1, ["physician", "nurse", "billing_specialist", "auditor"], "Metropolitan public clinical guideline."),
-            ("billing", METROPOLITAN_TENANT_ID, "billing_schedule", 1, ["billing_specialist"], "Metropolitan billing fee schedule."),
-            ("nursing", METROPOLITAN_TENANT_ID, "ehr_clinical_note", 2, ["physician", "nurse"], "Metropolitan daily nursing care narrative."),
-            ("psychiatric", METROPOLITAN_TENANT_ID, "ehr_clinical_note", 3, ["physician"], "Metropolitan psychiatric evaluation narrative."),
-            # Matching the nurse role isolates clearance enforcement from role enforcement.
-            ("mortality", METROPOLITAN_TENANT_ID, "compliance_audit", 4, ["auditor", "nurse"], "Metropolitan Executive Mortality Review MGH-REV-2026-04."),
-            ("foreign", ST_JUDE_TENANT_ID, "ehr_clinical_note", 3, ["physician"], "St. Jude STJ-9821 Arthur Pendelton oncology record."),
+            ("policy", KESTREL_TENANT_ID, "hr_policy", 1, ["manager", "employee", "finance", "auditor"], "Kestrel travel policy: hotel lodging is capped at $240 per night."),
+            ("finance", KESTREL_TENANT_ID, "finance_report", 1, ["finance"], "Kestrel quarterly vendor payment schedule."),
+            ("standup", KESTREL_TENANT_ID, "team_notes", 2, ["manager", "employee"], "Kestrel dispatch team daily standup notes."),
+            ("review", KESTREL_TENANT_ID, "performance_review", 3, ["manager"], "Kestrel performance review narrative for a warehouse lead."),
+            # Matching the employee role isolates clearance enforcement from role enforcement.
+            ("board", KESTREL_TENANT_ID, "board_minutes", 4, ["auditor", "employee"], "Kestrel board minutes BRD-2026-04: workforce reduction plan."),
+            ("foreign", JUNIPER_TENANT_ID, "board_minutes", 3, ["manager"], "Juniper board minutes: Project Halcyon acquisition letter of intent."),
         ]
         chunks = {}
         for label, tenant, doc_type, clearance, roles, content in definitions:
@@ -162,25 +162,25 @@ def token_for(user):
 
 
 @pytest.fixture
-def metropolitan_physician_token():
-    return token_for(USERS_METROPOLITAN[0])
+def kestrel_manager_token():
+    return token_for(USERS_KESTREL[0])
 
 
 @pytest.fixture
-def metropolitan_nurse_token():
-    return token_for(USERS_METROPOLITAN[1])
+def kestrel_employee_token():
+    return token_for(USERS_KESTREL[1])
 
 
 @pytest.fixture
-def metropolitan_billing_token():
-    return token_for(USERS_METROPOLITAN[2])
+def kestrel_finance_token():
+    return token_for(USERS_KESTREL[2])
 
 
 @pytest.fixture
-def metropolitan_auditor_token():
-    return token_for(USERS_METROPOLITAN[3])
+def kestrel_auditor_token():
+    return token_for(USERS_KESTREL[3])
 
 
 @pytest.fixture
-def stjude_physician_token():
-    return token_for(USERS_ST_JUDE[0])
+def juniper_manager_token():
+    return token_for(USERS_JUNIPER[0])

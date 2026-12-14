@@ -45,7 +45,7 @@ function PermissionAwareRagProject({ appUrl }: { appUrl: string }) {
       </header>
       <div className="project-overview">
         <p>
-          I built a small explorer that filters synthetic hospital notes by
+          I built a small explorer that filters synthetic company notes by
           tenant, role, and clearance before scoring them. It shows the sources
           selected for an answer and checks their citations.
         </p>
@@ -59,7 +59,7 @@ function PermissionAwareRagProject({ appUrl }: { appUrl: string }) {
       <ProjectFlow
         title="Permission-aware RAG"
         steps={[
-          { label: "Source", value: "Synthetic hospital notes" },
+          { label: "Source", value: "Synthetic company notes" },
           { label: "Filter", value: "Tenant, role, clearance" },
           { label: "Rank", value: "Lexical cosine search" },
           { label: "Answer", value: "Excerpts with checked citations" },

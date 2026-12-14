@@ -40,7 +40,7 @@ def gateway_client(monkeypatch):
             main.app.dependency_overrides[get_db] = old_override
 
 
-def bearer(tenant_id, role="physician"):
+def bearer(tenant_id, role="manager"):
     token = create_access_token(uuid4(), tenant_id, [role], 4 if role == "auditor" else 3)
     return {"Authorization": f"Bearer {token}"}
 
@@ -49,9 +49,9 @@ def document_payload(tenant_id):
     return {
         "tenant_id": str(tenant_id),
         "title": "Synthetic guideline",
-        "document_type": "clinical_guideline",
+        "document_type": "hr_policy",
         "classification_level": 1,
-        "allowed_roles": ["physician"],
+        "allowed_roles": ["manager"],
         "chunks": ["Synthetic source text."],
     }
 
@@ -116,7 +116,7 @@ def signed_payload(**updates):
         "sub": user_id,
         "user_id": user_id,
         "tenant_id": str(uuid4()),
-        "roles": ["physician"],
+        "roles": ["manager"],
         "clearance": 3,
         "iat": now,
         "exp": now + 60,
@@ -126,7 +126,7 @@ def signed_payload(**updates):
 
 
 @pytest.mark.parametrize("updates", [
-    {"roles": "physician"}, {"roles": []}, {"roles": ["administrator"]},
+    {"roles": "manager"}, {"roles": []}, {"roles": ["administrator"]},
     {"clearance": "4"}, {"clearance": True}, {"clearance": 0},
     {"clearance": 5}, {"tenant_id": "not-a-uuid"}, {"user_id": "not-a-uuid"},
     {"sub": str(uuid4())}, {"exp": 1}, {"exp": float("inf")},
@@ -153,30 +153,30 @@ def test_missing_expiration_and_forged_hmac_are_rejected():
 
 def test_valid_signed_claims_round_trip():
     tenant_id, user_id = uuid4(), uuid4()
-    token = create_access_token(user_id, tenant_id, ["physician"], 3)
+    token = create_access_token(user_id, tenant_id, ["manager"], 3)
     context = decode_access_token(token)
     assert context.user_id == user_id
     assert context.tenant_id == tenant_id
-    assert context.roles == ["physician"]
+    assert context.roles == ["manager"]
     assert context.clearance == 3
 
 
 def test_development_token_and_seed_endpoints_are_disabled_by_default(gateway_client):
     response = gateway_client.post("/api/v1/auth/token", json={
-        "tenant_id": str(uuid4()), "email": "unit@example.test", "role": "physician",
+        "tenant_id": str(uuid4()), "email": "unit@example.test", "role": "manager",
     })
     assert response.status_code == 403
-    assert gateway_client.post("/api/v1/ingest/synthea").status_code == 403
+    assert gateway_client.post("/api/v1/ingest/sample-corpus").status_code == 403
 
 
 def test_production_denies_development_opt_in(gateway_client, monkeypatch):
     monkeypatch.setattr(settings, "ENVIRONMENT", "production")
     monkeypatch.setattr(settings, "ALLOW_DEVELOPMENT_ENDPOINTS", True)
     response = gateway_client.post("/api/v1/auth/token", json={
-        "tenant_id": str(uuid4()), "email": "unit@example.test", "role": "physician",
+        "tenant_id": str(uuid4()), "email": "unit@example.test", "role": "manager",
     })
     assert response.status_code == 403
-    assert gateway_client.post("/api/v1/ingest/synthea").status_code == 403
+    assert gateway_client.post("/api/v1/ingest/sample-corpus").status_code == 403
 
 
 def test_ingestion_requires_authentication_and_auditor_role(gateway_client):
@@ -243,7 +243,7 @@ def test_rate_limited_gateway_returns_retry_after(gateway_client, monkeypatch):
     {"classification_level": "4"}, {"classification_level": True},
     {"classification_level": 0}, {"classification_level": 5},
     {"allowed_roles": []}, {"allowed_roles": ["administrator"]},
-    {"allowed_roles": "physician"}, {"document_type": "unrestricted"},
+    {"allowed_roles": "manager"}, {"document_type": "unrestricted"},
     {"title": ""}, {"title": "x" * 256},
 ])
 def test_malformed_ingestion_is_rejected_before_storage(gateway_client, monkeypatch, updates):

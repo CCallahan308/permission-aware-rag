@@ -113,7 +113,7 @@ def render_header() -> None:
         '<a href="https://cgclabs.org/" target="_blank" rel="noopener noreferrer">CGC Labs ↗</a></div></div>'
         '<section class="cgc-hero"><div><div class="cgc-label">Interactive engineering study</div>'
         '<h1>Permission-aware<br><span class="cgc-accent">RAG.</span></h1></div>'
-        '<div class="cgc-hero-copy"><p>Choose a synthetic hospital profile. Search records and inspect '
+        '<div class="cgc-hero-copy"><p>Choose a synthetic company profile. Search records and inspect '
         'the sources, context, and audit chain behind the response.</p>'
         '<small>Python / Streamlit / Synthetic data</small></div></section>',
         unsafe_allow_html=True,
