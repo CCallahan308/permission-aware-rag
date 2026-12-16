@@ -3,7 +3,7 @@ import secrets
 from pydantic import BaseModel, Field
 
 class Settings(BaseModel):
-    PROJECT_NAME: str = "Permission-Aware Multi-Tenant Healthcare RAG"
+    PROJECT_NAME: str = "Permission-Aware Multi-Tenant RAG"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
     
     # Database connection string

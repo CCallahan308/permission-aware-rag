@@ -1,6 +1,6 @@
 # Streamlit verification
 
-The app lets a visitor select a simulated hospital identity, retrieve permitted synthetic text, inspect citations, and verify the session's tenant audit chains.
+The app lets a visitor select a simulated company identity, retrieve permitted synthetic text, inspect citations, and verify the session's tenant audit chains.
 
 ## Executed checks
 
@@ -28,7 +28,7 @@ The Streamlit path was also imported and run without loading `app.database`, `ps
 
 ## Rendered browser flow
 
-Chrome exercised the running app through its HTTP/WebSocket interface on a local server. The browser ran permitted retrieval, an empty result, a fabricated citation, and the retrieved-instruction scenario. It switched to Lakeview, received that tenant's answer, and verified all six events across both tenant chains.
+Chrome exercised the running app through its HTTP/WebSocket interface on a local server. The browser ran permitted retrieval, an empty result, a fabricated citation, and the retrieved-instruction scenario. It switched to Juniper Analytics, received that tenant's answer, and verified all six events across both tenant chains.
 
 The audit controls verified an intact trail and detected a modified copy. No Streamlit exception panel appeared in those flows.
 

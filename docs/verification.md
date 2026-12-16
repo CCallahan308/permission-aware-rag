@@ -40,7 +40,7 @@ The recorded fixtures passed under their tested inputs and environment. They est
 
 PostgreSQL 16 execution, production deployment behavior, and retrieval latency remain unverified. Lint, static type checking, and automated security scanning are not configured. The repository has no verified merge-protection configuration.
 
-The tests do not establish a universal leakage rate, clinical safety, or healthcare compliance. See [operating limits](operations.md) for hash-chain and identity boundaries.
+The tests do not establish a universal leakage rate, deployment security, or regulatory compliance. See [operating limits](operations.md) for hash-chain and identity boundaries.
 
 ## Presentation pass
 

@@ -100,8 +100,8 @@ def build_cover():
             rect(730, 140, 500, 315, SOFT, "none", 4),
             '<g transform="translate(736 153) scale(.86)">' + "".join(route()) + "</g>",
             path("M48 508H1232", LINE), label(48, 550, "PYTHON / FASTAPI / POSTGRESQL / PGVECTOR"),
-            text(48, 591, "Independent project. Synthetic hospital records. Deterministic generation.", 17, MUTED)]
-    write_svg("cover.svg", 1280, 640, "CGC Labs: Permission-aware RAG", "Independent engineering project using synthetic hospital records. Tenant, role, and clearance enter a PostgreSQL RLS access filter before context selection; each tenant maintains an audit chain.", body)
+            text(48, 591, "Independent project. Synthetic company records. Deterministic generation.", 17, MUTED)]
+    write_svg("cover.svg", 1280, 640, "CGC Labs: Permission-aware RAG", "Independent engineering project using synthetic company records. Tenant, role, and clearance enter a PostgreSQL RLS access filter before context selection; each tenant maintains an audit chain.", body)
     write_svg("route.svg", 560, 330, "Permissions before retrieval", "Tenant, roles, and clearance feed the RLS filter before top-k selection. Outputs are authorized context and an audit chain per tenant.", route(), SOFT)
     mobile = [rect(16, 16, 268, 64, CANVAS, "#c1d0c4"), text(35, 54, "Tenant / roles / clearance", 17),
               path("M150 80V119", arrow=True), rect(16, 126, 268, 80, ACCENT, "#a5c34d"),
@@ -162,15 +162,15 @@ def build_schema():
             text(48, 159, "Solid lines show declared foreign keys. See the SQL for full types and constraints.", 17, MUTED)]
     body += [path("M600 334V355H200V390", arrow=True), path("M600 334V390", arrow=True),
              path("M600 334V355H1000V390", arrow=True), path("M760 507H840", arrow=True)]
-    body += table(440, 184, 320, "hospital_tenants", ["id                 UUID  PK", "name               text", "subdomain          unique", "created_at         timestamptz"])
-    body += table(40, 390, 320, "hospital_users", ["id                 UUID  PK", "tenant_id          UUID  FK", "email              unique", "role               text", "clearance_level    int", "created_at         timestamptz"])
+    body += table(440, 184, 320, "tenants", ["id                 UUID  PK", "name               text", "subdomain          unique", "created_at         timestamptz"])
+    body += table(40, 390, 320, "users", ["id                 UUID  PK", "tenant_id          UUID  FK", "email              unique", "role               text", "clearance_level    int", "created_at         timestamptz"])
     body += table(440, 390, 320, "documents", ["id                 UUID  PK", "tenant_id          UUID  FK", "title              text", "document_type      text", "classification_level  1–4", "allowed_roles      text[]", "created_at         timestamptz"], "RLS enabled + forced")
     body += table(840, 390, 320, "document_chunks", ["id                 UUID  PK", "document_id        UUID  FK", "tenant_id          UUID  FK", "chunk_index        int", "content            text", "embedding          vector(384)", "allowed_roles      text[]", "classification_level  int", "created_at         timestamptz"], "RLS enabled + forced")
     body += [label(48, 776, "AUDIT STORAGE"), text(48, 807, "Logical references, without foreign key constraints.", 19)]
     body += table(40, 837, 720, "retrieval_audit_log", ["id                      bigint  PK", "tenant_id · user_id      UUID logical references", "retrieved_chunk_ids     UUID[] logical references", "query_text_sha256       SHA-256 query digest", "previous_record_hash    prior tenant event", "record_hash             current event digest"], "Additional fields: event_time, user_role, filter_applied, execution_duration_ms, decision")
     body += table(840, 837, 320, "schema_migrations", ["name               text  PK"], "Operational migration ledger")
     body += [text(840, 1009, "Chunk and document tenant IDs", 16, MUTED), text(840, 1035, "are independent foreign keys.", 16, MUTED),
-             text(840, 1076, "JWT validation does not query", 16, MUTED), text(840, 1102, "the hospital_users table.", 16, MUTED)]
+             text(840, 1076, "JWT validation does not query", 16, MUTED), text(840, 1102, "the users table.", 16, MUTED)]
     write_svg("schema.svg", 1200, 1140, "Database key-column diagram", "Five domain tables and an operational migration ledger. Four solid foreign keys connect tenants to users, documents, and chunks and documents to chunks. Audit identifiers have no foreign keys. Column types are abbreviated; see schema.md and SQL.", body)
 
 

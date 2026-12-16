@@ -79,7 +79,7 @@ def test_verifier_detects_chain_fork():
 @pytest.mark.parametrize("duration", [-1, float("nan"), float("inf"), 1000000])
 def test_audit_rejects_invalid_duration_before_database_work(duration):
     db = Mock()
-    ctx = UserContext(user_id=uuid4(), tenant_id=uuid4(), roles=["physician"], clearance=3)
+    ctx = UserContext(user_id=uuid4(), tenant_id=uuid4(), roles=["manager"], clearance=3)
     with pytest.raises(ValueError, match="Audit duration"):
         record_audit_event(db, ctx, "a" * 64, [], duration, "EMPTY")
     db.execute.assert_not_called()
@@ -88,7 +88,7 @@ def test_audit_rejects_invalid_duration_before_database_work(duration):
 def test_audit_refuses_snapshot_isolation_that_can_hide_a_committed_tip():
     db = Mock()
     db.execute.return_value.scalar_one.return_value = "repeatable read"
-    ctx = UserContext(user_id=uuid4(), tenant_id=uuid4(), roles=["physician"], clearance=3)
+    ctx = UserContext(user_id=uuid4(), tenant_id=uuid4(), roles=["manager"], clearance=3)
     with pytest.raises(ValueError, match="READ COMMITTED"):
         record_audit_event(db, ctx, "a" * 64, [], 1.0, "EMPTY")
     assert db.execute.call_count == 1

@@ -1,6 +1,6 @@
 # Run and publish the Streamlit demo
 
-The Streamlit app is a self-contained portfolio demonstration using synthetic hospital records. It needs no database, API key, or external model service.
+The Streamlit app is a self-contained portfolio demonstration using synthetic company records. It needs no database, API key, or external model service.
 
 It applies local Python permission filters before lexical cosine ranking. It reuses the project's context assembler, deterministic generation, citation checks, and audit hash algorithm. The FastAPI/PostgreSQL service remains separate.
 
@@ -40,7 +40,7 @@ This demo requires no Cloud secrets. Backend database credentials and JWT config
 
 | Demonstration | Boundary |
 |---|---|
-| Hospital, role, and clearance selection | Public simulated identities, not an authentication system. |
+| Company, role, and clearance selection | Public simulated identities, not an authentication system. |
 | Permission filtering and search | Local Python filters and lexical cosine scores, not a live PostgreSQL RLS query. |
 | Context assembly and answers | Real context and citation modules with deterministic excerpts, not external LLM generation. |
 | Audit-chain inspection | A session-local example using the backend hash algorithm, not durable database audit storage. |

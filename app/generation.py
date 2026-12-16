@@ -13,8 +13,10 @@ from app.schemas import ChunkResult
 
 logger = logging.getLogger(__name__)
 SAFE_REFUSAL_MESSAGE = (
-    "No authorized clinical records were found for the requested query within your institutional permissions."
+    "No authorized records were found for the requested query within your organization's permissions."
 )
+ABSTAIN_MESSAGE = "The authorized records found do not answer this question."
+GATE_UNAVAILABLE_MESSAGE = "Response unavailable: the answer check could not run."
 SUPPRESSED_RESPONSE_MESSAGE = (
     "Response suppressed: generation contained ungrounded or unauthorized citations."
 )
@@ -67,7 +69,7 @@ def verify_citations(
 
 
 def deterministic_provider(query: str, context: AssembledContext) -> str:
-    """Return source text with citations; do not present it as clinical advice."""
+    """Return source text with citations; it is an excerpt, not professional advice."""
     primary = context.sanitized_chunks[0]
     spans = re.findall(r"[^\n]+?(?:[.!?](?=\s|$)|$)", primary.content, re.MULTILINE)
     return "\n".join(

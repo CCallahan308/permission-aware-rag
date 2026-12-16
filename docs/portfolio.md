@@ -6,7 +6,7 @@
 
 Streamlit · Python
 
-An interactive explorer that filters synthetic hospital records by tenant, role, and clearance before ranking them. Switch profiles, inspect cited excerpts, and test injection, fabricated citations, empty results, and audit tampering.
+An interactive explorer that filters synthetic company records by tenant, role, and clearance before ranking them. Switch profiles, inspect cited excerpts, and test injection, fabricated citations, empty results, and audit tampering.
 
 A separate FastAPI/PostgreSQL backend implements database-enforced RLS and tenant audit chains.
 
@@ -42,7 +42,7 @@ The current local run does not repeat the earlier database checks. These results
 
 This is an independent project using synthetic records, with no client delivery or production deployment evidence. Streamlit profile controls simulate identities; they do not authenticate visitors. The public demonstration makes no PostgreSQL or external model calls.
 
-PostgreSQL 16 compatibility and latency targets remain unverified. Citation checks validate reference structure and membership; they do not prove clinical accuracy. Session audit events do not replace durable database audit storage.
+PostgreSQL 16 compatibility and latency targets remain unverified. Citation checks validate reference structure and membership; they do not prove factual accuracy. Session audit events do not replace durable database audit storage.
 
 The presentation follows the CGC Labs visual system. It uses the firm's original logo, forest ink, bright surfaces, and restrained lime accents.
 

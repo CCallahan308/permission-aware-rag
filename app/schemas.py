@@ -3,13 +3,13 @@ from typing import Annotated, List, Literal, Optional
 from uuid import UUID
 from pydantic import BaseModel, Field, StrictInt, field_validator
 
-Role = Literal["physician", "nurse", "billing_specialist", "auditor"]
+Role = Literal["employee", "manager", "hr", "finance", "executive", "auditor"]
 ChunkText = Annotated[str, Field(min_length=1, max_length=65536)]
 
 class UserContext(BaseModel):
     user_id: UUID
     tenant_id: UUID
-    roles: List[Role] = Field(min_length=1, max_length=4)
+    roles: List[Role] = Field(min_length=1, max_length=6)
     clearance: StrictInt = Field(ge=1, le=4)
 
 class ChunkResult(BaseModel):
@@ -41,6 +41,9 @@ class RetrieveResponse(BaseModel):
     answer: Optional[str] = None
     cited_chunk_ids: Optional[List[UUID]] = None
     citation_verification_passed: Optional[bool] = None
+    relevance_judge: Literal["off", "applied", "unavailable"] = "off"
+    answer_gate_probability: Optional[float] = None
+    abstained: Optional[bool] = None
 
 class TokenRequest(BaseModel):
     tenant_id: UUID
@@ -64,9 +67,12 @@ class DocumentChunkInput(BaseModel):
 class DocumentCreate(BaseModel):
     tenant_id: UUID
     title: str = Field(min_length=1, max_length=255)
-    document_type: Literal["ehr_clinical_note", "clinical_guideline", "billing_schedule", "compliance_audit"]
+    document_type: Literal[
+        "hr_policy", "it_runbook", "sales_playbook", "finance_report", "salary_band",
+        "board_minutes", "performance_review", "team_notes", "compliance_audit",
+    ]
     classification_level: StrictInt = Field(ge=1, le=4)
-    allowed_roles: List[Role] = Field(min_length=1, max_length=4)
+    allowed_roles: List[Role] = Field(min_length=1, max_length=6)
     chunks: List[ChunkText] = Field(min_length=1, max_length=50)
 
 class AuditVerificationRecord(BaseModel):

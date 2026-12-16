@@ -36,7 +36,7 @@ def test_normal_form_renders_answer_and_appends_audit_record(demo_app):
 def test_profile_change_clears_previously_rendered_answer(demo_app):
     previous = submit(demo_app)
     assert previous is not None
-    demo_app.selectbox(key="demo_profile").select("northstar_nurse").run()
+    demo_app.selectbox(key="demo_profile").select("kestrel_employee").run()
     assert not demo_app.exception
     assert demo_app.session_state.filtered_state.get("demo_result") is None
     updated = submit(demo_app)
@@ -92,3 +92,9 @@ def test_invalid_form_query_reports_error_without_an_audit_append(demo_app):
     assert demo_app.error
     assert demo_app.session_state.filtered_state.get("demo_result") is None
     assert demo_app.session_state["demo_audit_events"] == ()
+
+
+def test_evaluation_tab_shows_committed_results(demo_app):
+    assert [tab.label for tab in demo_app.tabs] == ["Retrieval", "Audit trail", "Evaluation", "Architecture & schema"]
+    text = " ".join(block.value for block in demo_app.markdown)
+    assert "Recall@5" in text and "PostgreSQL RLS app" in text

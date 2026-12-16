@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Permission-aware RAG, a CGC Labs engineering study of database authorization, retrieval, and cited responses using synthetic hospital records.">
+  <meta name="description" content="Permission-aware RAG, a CGC Labs engineering study of database authorization, retrieval, and cited responses using synthetic company records.">
   <title>Permission-aware RAG | CGC Labs engineering study</title>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -215,7 +215,7 @@
             <h1>Permission-<br>aware <span class="accent-word">RAG</span></h1>
             <p class="lead">A retrieval service that applies database permissions before selecting the records an answer can use.</p>
             <div class="hero-actions"><a class="button" href="#architecture">Explore the architecture <span class="arrow" aria-hidden="true">→</span></a><a class="text-action" href="#output">Inspect the output <span class="arrow" aria-hidden="true">↗</span></a></div>
-            <p class="scope">Python / FastAPI / PostgreSQL / pgvector<br>Synthetic hospital records. Deterministic generation.</p>
+            <p class="scope">Python / FastAPI / PostgreSQL / pgvector<br>Synthetic company records. Deterministic generation.</p>
           </div>
           <figure class="route-board">
             <div class="board-label"><span>Authorized request path</span><span>RAG / 01</span></div>
@@ -242,7 +242,7 @@
           <div class="deliverable"><span class="item-number">01</span><h3>Authorization</h3><div><p>Tenant, roles, and clearance bind to transaction-local settings. Retrieval rejects superuser and BYPASSRLS connections.</p></div></div>
           <div class="deliverable"><span class="item-number">02</span><h3>Tenant audit chains</h3><div><p>Stable tenant-row locks serialize writes within a tenant. Separate tenants maintain independent SHA-256 continuity.</p></div></div>
           <div class="deliverable"><span class="item-number">03</span><h3>Bounded context</h3><div><p>The assembler includes complete chunks within a conservative byte budget. It quarantines known injection signatures and escapes XML boundaries.</p></div></div>
-          <div class="deliverable"><span class="item-number">04</span><h3>Citation checks</h3><div><p>The verifier checks syntax, assertion coverage, and authorized source membership. Empty usable context bypasses generation. These checks do not establish clinical accuracy.</p></div></div>
+          <div class="deliverable"><span class="item-number">04</span><h3>Citation checks</h3><div><p>The verifier checks syntax, assertion coverage, and authorized source membership. Empty usable context bypasses generation. These checks do not establish factual accuracy.</p></div></div>
         </div>
       </div>
     </section>
@@ -272,8 +272,8 @@ python -m examples.generate_response --json</code></pre></div>
       <div class="container">
         <div class="section-intro"><span class="label">04 / Evidence</span><div class="intro-copy"><h2>Verification record.</h2><p>The recorded run passed 106 tests on PostgreSQL 18.4 with pgvector 0.8.7. The concurrency test committed exactly 20 audit events and verified both tenant chains.</p><p>Additional regressions check that a locked tenant does not block another tenant and that invalid citations produce a chained DENY event.</p></div></div>
         <div class="evidence-body">
-          <dl class="test-environment"><div><dt>Database</dt><dd>PostgreSQL 18.4</dd></div><div><dt>Vector extension</dt><dd>pgvector 0.8.7</dd></div><div><dt>Records</dt><dd>Synthetic hospital data</dd></div><div><dt>Generation</dt><dd>Deterministic provider</dd></div></dl>
-          <div><p class="scope-note">This is an independent engineering demonstration using synthetic data. PostgreSQL 16 compatibility and latency targets remain unverified. The test results do not establish clinical safety or healthcare compliance.</p><div class="document-directory"><a class="document-link" href="verification.md"><span>Verification record</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="operations.md"><span>Setup and operating limits</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="portfolio.md"><span>Portfolio copy</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="github-about.md"><span>GitHub About copy</span><span class="arrow" aria-hidden="true">↗</span></a></div></div>
+          <dl class="test-environment"><div><dt>Database</dt><dd>PostgreSQL 18.4</dd></div><div><dt>Vector extension</dt><dd>pgvector 0.8.7</dd></div><div><dt>Records</dt><dd>Synthetic company data</dd></div><div><dt>Generation</dt><dd>Deterministic provider</dd></div></dl>
+          <div><p class="scope-note">This is an independent engineering demonstration using synthetic data. PostgreSQL 16 compatibility and latency targets remain unverified. The test results do not establish deployment security or regulatory compliance.</p><div class="document-directory"><a class="document-link" href="verification.md"><span>Verification record</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="operations.md"><span>Setup and operating limits</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="portfolio.md"><span>Portfolio copy</span><span class="arrow" aria-hidden="true">↗</span></a><a class="document-link" href="github-about.md"><span>GitHub About copy</span><span class="arrow" aria-hidden="true">↗</span></a></div></div>
         </div>
       </div>
     </section>

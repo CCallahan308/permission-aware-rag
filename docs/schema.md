@@ -1,6 +1,6 @@
 # Database schema
 
-Documents belong to hospital tenants. Chunks hold searchable text, a 384-dimensional embedding, and the permissions used during retrieval.
+Documents belong to company tenants. Chunks hold searchable text, a 384-dimensional embedding, and the permissions used during retrieval.
 
 ![Database schema showing tenant, user, document, chunk, audit, and migration tables.](assets/schema.svg)
 
@@ -10,8 +10,8 @@ Documents belong to hospital tenants. Chunks hold searchable text, a 384-dimensi
 
 | Table | One row represents |
 |---|---|
-| `hospital_tenants` | A hospital tenant with a unique subdomain. |
-| `hospital_users` | A user assigned to one tenant. |
+| `tenants` | A company tenant with a unique subdomain. |
+| `users` | A user assigned to one tenant. |
 | `documents` | A document with a tenant, role list, and classification level. |
 | `document_chunks` | An embedded text chunk with its own retrieval permissions. |
 | `retrieval_audit_log` | A retrieval decision and one link in its tenant's hash chain. |
@@ -25,9 +25,9 @@ The database declares four foreign keys:
 
 | Child column | Parent key |
 |---|---|
-| `hospital_users.tenant_id` | `hospital_tenants.id` |
-| `documents.tenant_id` | `hospital_tenants.id` |
-| `document_chunks.tenant_id` | `hospital_tenants.id` |
+| `users.tenant_id` | `tenants.id` |
+| `documents.tenant_id` | `tenants.id` |
+| `document_chunks.tenant_id` | `tenants.id` |
 | `document_chunks.document_id` | `documents.id` |
 
 Each child must reference an existing parent. Parents may have no children. All four foreign keys use `ON DELETE CASCADE`.
@@ -36,7 +36,7 @@ The chunk's tenant and its document's tenant are independent foreign keys. There
 
 Audit `tenant_id`, `user_id`, and `retrieved_chunk_ids` are logical references. They have **no foreign key constraints** and receive no cascading deletes. The audit chain is linked by stored hashes, not a self-referencing foreign key.
 
-`hospital_users` does not serve as the runtime authentication directory. The service validates JWT signatures and claim shapes independently. It does not look up the user, tenant membership, or assigned roles in that table during authentication.
+`users` does not serve as the runtime authentication directory. The service validates JWT signatures and claim shapes independently. It does not look up the user, tenant membership, or assigned roles in that table during authentication.
 
 RLS is enabled and forced on `documents` and `document_chunks`. Retrieval binds the signed tenant, roles, and clearance to transaction-local settings. See the [request and deployment boundaries](../README.md).
 

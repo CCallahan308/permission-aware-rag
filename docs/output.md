@@ -1,6 +1,6 @@
 # Example output
 
-The source below is a synthetic hospital operations note. It contains no patient information or clinical recommendations.
+The source below is a synthetic company operations note. It contains no personal or confidential information.
 
 > The data dictionary owner is the Operations team. The next review date is 2026-11-15.
 
@@ -21,7 +21,7 @@ The generator copies the source and attaches its chunk identifier to each senten
 
 An empty assembled context returns this message without calling the generation provider:
 
-> No authorized clinical records were found for the requested query within your institutional permissions.
+> No authorized records were found for the requested query within your organization's permissions.
 
 The result has no cited identifiers. Its successful verification flag reflects the safe bypass, rather than a generated answer.
 

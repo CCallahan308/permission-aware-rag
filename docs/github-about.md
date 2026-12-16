@@ -6,7 +6,7 @@ Display title: **Permission-aware RAG**
 
 ## About description
 
-Permission-aware document retrieval with a Streamlit explorer, PostgreSQL row-level security, and tenant audit chains. Independent Python project using synthetic hospital records.
+Permission-aware document retrieval with a Streamlit explorer, PostgreSQL row-level security, and tenant audit chains. Independent Python project using synthetic company records.
 
 This project uses the visual identity of [CGC Labs](https://cgclabs.org/), a data engineering consulting firm. It is an independent demonstration using synthetic records.
 

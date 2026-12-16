@@ -4,20 +4,20 @@
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS vector;
 
--- 2. Tenants table: distinct hospital networks
-CREATE TABLE IF NOT EXISTS hospital_tenants (
+-- 2. Tenants table: distinct client organizations
+CREATE TABLE IF NOT EXISTS tenants (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     name VARCHAR(100) NOT NULL,
     subdomain VARCHAR(50) UNIQUE NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 3. Users table with assigned hospital tenant and role claims
-CREATE TABLE IF NOT EXISTS hospital_users (
+-- 3. Users table with assigned tenant and role claims
+CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    tenant_id UUID NOT NULL REFERENCES hospital_tenants(id) ON DELETE CASCADE,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
     email VARCHAR(255) UNIQUE NOT NULL,
-    role VARCHAR(50) NOT NULL CHECK (role IN ('physician', 'nurse', 'billing_specialist', 'auditor')),
+    role VARCHAR(50) NOT NULL CHECK (role IN ('employee', 'manager', 'hr', 'finance', 'executive', 'auditor')),
     clearance_level INT NOT NULL DEFAULT 1 CHECK (clearance_level BETWEEN 1 AND 4),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -25,9 +25,9 @@ CREATE TABLE IF NOT EXISTS hospital_users (
 -- 4. Documents table
 CREATE TABLE IF NOT EXISTS documents (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    tenant_id UUID NOT NULL REFERENCES hospital_tenants(id) ON DELETE CASCADE,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
     title VARCHAR(255) NOT NULL,
-    document_type VARCHAR(50) NOT NULL CHECK (document_type IN ('ehr_clinical_note', 'clinical_guideline', 'billing_schedule', 'compliance_audit')),
+    document_type VARCHAR(50) NOT NULL CHECK (document_type IN ('hr_policy', 'it_runbook', 'sales_playbook', 'finance_report', 'salary_band', 'board_minutes', 'performance_review', 'team_notes', 'compliance_audit')),
     classification_level INT NOT NULL DEFAULT 1 CHECK (classification_level BETWEEN 1 AND 4),
     allowed_roles VARCHAR(50)[] NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS documents (
 CREATE TABLE IF NOT EXISTS document_chunks (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     document_id UUID NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-    tenant_id UUID NOT NULL REFERENCES hospital_tenants(id) ON DELETE CASCADE,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
     chunk_index INT NOT NULL,
     content TEXT NOT NULL,
     embedding vector(384) NOT NULL,

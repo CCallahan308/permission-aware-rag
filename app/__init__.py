@@ -1,1 +1,1 @@
-# Permission-Aware Multi-Tenant Healthcare RAG Package
+# Permission-Aware Multi-Tenant RAG Package
