@@ -8,3 +8,6 @@ __pycache__/
 venv/
 *.log
 /prompts.txt
+
+# CodeGraph local index (rebuilt per machine with `codegraph init`)
+.codegraph/
